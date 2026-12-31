@@ -1,6 +1,7 @@
 /**
- * Dynamic Architectural Coordinate & Telemetry Node Canvas
- * Lightweight, GPU-friendly, respects prefers-reduced-motion & pauses when hidden.
+ * Live AI Neural-Architecture & Signal-Pulse Canvas
+ * Renders multi-node neural topology with animated glowing inference pulses
+ * traveling along synaptic edges. Theme-aware (Light / Obsidian / Cobalt).
  */
 export function initBackgroundCanvas(canvas) {
   if (!canvas) return () => {};
@@ -15,7 +16,47 @@ export function initBackgroundCanvas(canvas) {
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   let rafId = null;
   let nodes = [];
+  let pulses = [];
   const pointer = { x: -9999, y: -9999, active: false };
+
+  function getPalette() {
+    const theme = document.documentElement.getAttribute("data-theme") || "light";
+    if (theme === "obsidian") {
+      return {
+        grid: "rgba(255, 255, 255, 0.028)",
+        edgePrimary: [59, 130, 246],
+        edgeAccent: [212, 175, 55],
+        nodePrimary: "rgba(148, 163, 184, 0.55)",
+        nodeAccent: "rgba(212, 175, 55, 0.8)",
+        pulseCore: "rgba(244, 244, 245, 0.95)",
+        pulseGlow: "rgba(59, 130, 246, 0.45)",
+        edgeAlpha: 0.22
+      };
+    }
+    if (theme === "cobalt") {
+      return {
+        grid: "rgba(56, 189, 248, 0.04)",
+        edgePrimary: [56, 189, 248],
+        edgeAccent: [226, 183, 75],
+        nodePrimary: "rgba(125, 211, 252, 0.6)",
+        nodeAccent: "rgba(226, 183, 75, 0.85)",
+        pulseCore: "rgba(240, 249, 255, 0.96)",
+        pulseGlow: "rgba(56, 189, 248, 0.55)",
+        edgeAlpha: 0.26
+      };
+    }
+    // Editorial Light (default)
+    return {
+      grid: "rgba(15, 23, 42, 0.042)",
+      edgePrimary: [29, 78, 216],
+      edgeAccent: [14, 165, 233],
+      nodePrimary: "rgba(30, 64, 175, 0.42)",
+      nodeAccent: "rgba(14, 116, 144, 0.58)",
+      pulseCore: "rgba(29, 78, 216, 0.92)",
+      pulseGlow: "rgba(37, 99, 235, 0.28)",
+      edgeAlpha: 0.2
+    };
+  }
 
   function resize() {
     width = window.innerWidth;
@@ -25,20 +66,22 @@ export function initBackgroundCanvas(canvas) {
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = width < 768 ? 26 : 52;
+    const count = width < 768 ? 34 : 64;
     nodes = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      r: i % 5 === 0 ? 2.1 : 1.35,
-      gold: i % 4 === 0
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      r: i % 5 === 0 ? 2.8 : 1.7,
+      accent: i % 4 === 0,
+      phase: Math.random() * Math.PI * 2
     }));
+    pulses = [];
   }
 
-  function drawGrid() {
-    const step = width < 768 ? 64 : 88;
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.025)";
+  function drawNeuralGrid(palette) {
+    const step = width < 768 ? 64 : 84;
+    ctx.strokeStyle = palette.grid;
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let x = 0; x <= width; x += step) {
@@ -52,11 +95,13 @@ export function initBackgroundCanvas(canvas) {
     ctx.stroke();
   }
 
-  function tick() {
+  function tick(ts) {
+    const palette = getPalette();
     ctx.clearRect(0, 0, width, height);
-    drawGrid();
+    drawNeuralGrid(palette);
 
-    const maxDist = width < 768 ? 115 : 150;
+    const maxDist = width < 768 ? 130 : 170;
+    const activeEdges = [];
 
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
@@ -70,9 +115,9 @@ export function initBackgroundCanvas(canvas) {
         const dx = pointer.x - n.x;
         const dy = pointer.y - n.y;
         const dist = Math.hypot(dx, dy);
-        if (dist > 10 && dist < 170) {
-          n.x += (dx / dist) * 0.32;
-          n.y += (dy / dist) * 0.32;
+        if (dist > 14 && dist < 190) {
+          n.x += (dx / dist) * 0.45;
+          n.y += (dy / dist) * 0.45;
         }
       }
 
@@ -80,21 +125,62 @@ export function initBackgroundCanvas(canvas) {
         const m = nodes[j];
         const dist = Math.hypot(n.x - m.x, n.y - m.y);
         if (dist < maxDist) {
-          const alpha = (1 - dist / maxDist) * 0.14;
-          ctx.strokeStyle = n.gold || m.gold
-            ? `rgba(212, 175, 55, ${alpha})`
-            : `rgba(59, 130, 246, ${alpha})`;
-          ctx.lineWidth = 0.85;
+          const proximity = 1 - dist / maxDist;
+          const rgb = n.accent || m.accent ? palette.edgeAccent : palette.edgePrimary;
+          ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${proximity * palette.edgeAlpha})`;
+          ctx.lineWidth = 0.9 + proximity * 0.6;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(m.x, m.y);
           ctx.stroke();
+
+          if (activeEdges.length < 40 && proximity > 0.35) {
+            activeEdges.push([n, m]);
+          }
         }
       }
+    }
 
-      ctx.fillStyle = n.gold ? "rgba(212, 175, 55, 0.52)" : "rgba(161, 161, 170, 0.38)";
+    // Spawn AI inference signal pulses traveling across neural edges
+    const maxPulses = width < 768 ? 8 : 16;
+    if (activeEdges.length > 0 && pulses.length < maxPulses && Math.random() < 0.24) {
+      const [a, b] = activeEdges[Math.floor(Math.random() * activeEdges.length)];
+      pulses.push({
+        from: a,
+        to: b,
+        t: 0,
+        speed: 0.014 + Math.random() * 0.018
+      });
+    }
+
+    for (let k = pulses.length - 1; k >= 0; k--) {
+      const p = pulses[k];
+      p.t += p.speed;
+      if (p.t >= 1) {
+        pulses.splice(k, 1);
+        continue;
+      }
+      const px = p.from.x + (p.to.x - p.from.x) * p.t;
+      const py = p.from.y + (p.to.y - p.from.y) * p.t;
+
+      ctx.fillStyle = palette.pulseGlow;
       ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = palette.pulseCore;
+      ctx.beginPath();
+      ctx.arc(px, py, 2.0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Render neural nodes with gentle breathing ring on key nodes
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      const breathe = 0.85 + 0.25 * Math.sin(ts * 0.002 + n.phase);
+      ctx.fillStyle = n.accent ? palette.nodeAccent : palette.nodePrimary;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * breathe, 0, Math.PI * 2);
       ctx.fill();
     }
 

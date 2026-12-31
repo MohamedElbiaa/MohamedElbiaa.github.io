@@ -526,13 +526,16 @@ export const I18N = {
     "contact.socialLabel": "VERIFIED PROFILES",
 
     "cvModal.title": "Executive Curriculum Vitae",
-    "cvModal.desc": "Select your preferred language to download the 2-page, 100% ATS-compliant Executive CV in PDF format.",
+    "cvModal.desc": "Select your preferred language to download the 1-page, 100% ATS-compliant Executive CV in PDF format.",
     "cvModal.enBtn": "Download English CV (PDF)",
     "cvModal.arBtn": "Download Arabic CV (PDF)",
 
-    "footer.copy": "© 2026 Eng. Mohamed Samir ELbiaa · Digital Academy. Engineered with Vanilla ES6.",
+    "footer.copy": "© 2026 Eng. Mohamed Samir ELbiaa · Digital Academy. All rights reserved.",
     "footer.backTop": "Back to top ↑",
-    "toast.copied": "Email copied to clipboard"
+    "toast.copied": "Email copied to clipboard",
+    "theme.light": "Theme: Editorial Light",
+    "theme.obsidian": "Theme: Obsidian Dark",
+    "theme.cobalt": "Theme: Midnight Cobalt"
   },
 
   ar: {
@@ -603,12 +606,15 @@ export const I18N = {
     "contact.socialLabel": "الحسابات الرسمية الموثّقة",
 
     "cvModal.title": "السيرة الذاتية التنفيذية (ATS CV)",
-    "cvModal.desc": "اختر اللغة المناسبة لتحميل السيرة الذاتية التنفيذية المتوافقة 100% مع أنظمة ATS بصيغة PDF (صفحتان فقط).",
+    "cvModal.desc": "اختر اللغة المناسبة لتحميل السيرة الذاتية التنفيذية المتوافقة 100% مع أنظمة ATS بصيغة PDF (صفحة واحدة فقط).",
     "cvModal.enBtn": "تحميل السيرة الذاتية — إنجليزي (PDF)",
     "cvModal.arBtn": "تحميل السيرة الذاتية — عربي (PDF)",
 
-    "footer.copy": "© 2026 المهندس محمد سمير البياع · Digital Academy. تم التطوير بمعمارية ES6 معيارية.",
+    "footer.copy": "© 2026 المهندس محمد سمير البياع · Digital Academy. جميع الحقوق محفوظة.",
     "footer.backTop": "العودة للأعلى ↑",
-    "toast.copied": "تم نسخ البريد الإلكتروني بنجاح"
+    "toast.copied": "تم نسخ البريد الإلكتروني بنجاح",
+    "theme.light": "المظهر: الأبيض الاحترافي",
+    "theme.obsidian": "المظهر: الأسود التنفيذي",
+    "theme.cobalt": "المظهر: الأزرق الليلي"
   }
 };

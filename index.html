@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Eng. Mohamed Samir ELbiaa | AI Project Engineering & Applied AI</title>
+  <title>Eng. Mohamed Samir ELbiaa | Applied AI Project Engineering & Digital Academy</title>
   <meta name="description" content="Official executive portfolio of Eng. Mohamed Samir ELbiaa — Founder & CEO of Digital Academy, Certified International Lecturer (Cambridge & American Board), and Applied AI Project Engineer." />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#FFFFFF" id="metaThemeColor" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:title" content="Eng. Mohamed Samir ELbiaa — Applied AI & Digital Academy" />
@@ -22,10 +22,10 @@
   <link rel="stylesheet" href="./styles/main.css" />
 </head>
 <body>
-  <!-- Dynamic Architectural Coordinate & Node Canvas -->
+  <!-- Live AI Neural-Architecture & Signal-Pulse Canvas -->
   <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Sticky Navigation -->
+  <!-- Sticky Executive Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand-mark" aria-label="Eng. Mohamed Samir ELbiaa Home">
@@ -46,6 +46,13 @@
       </nav>
 
       <div class="header-actions">
+        <!-- Theme / Color Palette Switcher -->
+        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Color Theme">
+          <button type="button" class="theme-swatch swatch-light active" data-theme-choice="light" title="Editorial Light" aria-label="Editorial Light Theme" aria-pressed="true"></button>
+          <button type="button" class="theme-swatch swatch-obsidian" data-theme-choice="obsidian" title="Obsidian Dark" aria-label="Obsidian Dark Theme" aria-pressed="false"></button>
+          <button type="button" class="theme-swatch swatch-cobalt" data-theme-choice="cobalt" title="Midnight Cobalt" aria-label="Midnight Cobalt Theme" aria-pressed="false"></button>
+        </div>
+
         <button type="button" class="btn-lang" id="langToggle" aria-label="Switch Language">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
@@ -160,7 +167,7 @@
     <section class="metrics-band" aria-label="Verified Impact Metrics">
       <div class="container">
         <div class="metrics-grid" id="metricsGrid">
-          <!-- Rendered by JS with animated counters -->
+          <!-- Rendered by JS with continuously active counters -->
         </div>
       </div>
     </section>
@@ -215,7 +222,7 @@
           <div class="section-header-split">
             <h2 class="section-title" data-i18n="projects.title">Five Live Applied AI Systems</h2>
             <p class="section-subtitle" data-i18n="projects.subtitle">
-              Each system solves a concrete engineering, academic, or operational bottleneck—built with zero-build modular ES6 architecture, deterministic local engines, and full Arabic/English support.
+              Each system solves a concrete engineering, academic, or operational bottleneck—built with deterministic local engines, clean modular architecture, and full Arabic/English support.
             </p>
           </div>
         </div>
@@ -278,7 +285,7 @@
           <div class="section-header-split">
             <h2 class="section-title" data-i18n="impact.title">University Keynotes, Institutional Leadership & Cohorts</h2>
             <p class="section-subtitle" data-i18n="impact.subtitle">
-              Documented field sessions across Sohag University, Bibliotheca Alexandrina Knowledge Embassies, CREATIVA Innovation Hubs, and national youth forums.
+              Documented field sessions across Sohag University, Bibliotheca Alexandrina Knowledge Embassies, the 1st Sohag Innovation & Entrepreneurship Festival, and national youth employment forums.
             </p>
           </div>
         </div>
@@ -374,7 +381,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy" data-i18n="footer.copy">© 2026 Eng. Mohamed Samir ELbiaa · Digital Academy. Engineered with Vanilla ES6.</p>
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Eng. Mohamed Samir ELbiaa · Digital Academy. All rights reserved.</p>
       <a href="#top" class="back-top" data-i18n="footer.backTop">Back to top ↑</a>
     </div>
   </footer>
@@ -398,14 +405,14 @@
     <div class="modal-panel modal-panel-sm">
       <div class="modal-header">
         <div>
-          <span class="modal-index mono">ATS EXECUTIVE CV</span>
+          <span class="modal-index mono">1-PAGE ATS EXECUTIVE CV</span>
           <h3 class="modal-title" id="cvModalTitle" data-i18n="cvModal.title">Executive Curriculum Vitae</h3>
         </div>
         <button type="button" class="modal-close" id="cvModalClose" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
         <p class="modal-text" data-i18n="cvModal.desc">
-          The ATS-compliant Executive CV PDF will be linked directly here right after final portfolio review. You can also request the latest signed PDF directly via Email or WhatsApp.
+          Select your preferred language to download the 1-page, 100% ATS-compliant Executive CV in PDF format.
         </p>
         <div class="modal-actions">
           <a href="./assets/cv/Mohamed-Samir-ELbiaa-CV-EN.pdf" download class="btn btn-primary" data-i18n="cvModal.enBtn">Download English CV (PDF)</a>

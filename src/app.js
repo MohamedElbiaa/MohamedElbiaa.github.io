@@ -4,11 +4,21 @@ import { initCounters } from "./components/counters.js";
 import { createLightbox } from "./components/lightbox.js";
 
 const STORAGE_LANG_KEY = "elbiaa_portfolio_lang_v1";
+const STORAGE_THEME_KEY = "elbiaa_portfolio_theme_v2";
+const THEME_META_COLORS = {
+  light: "#FFFFFF",
+  obsidian: "#09090B",
+  cobalt: "#060F1E"
+};
 
 const state = {
   lang: "en",
+  theme: "light",
   activeFilter: "all"
 };
+
+let cleanupCounters = null;
+let lightboxInstance = null;
 
 function t(key) {
   return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
@@ -48,6 +58,31 @@ function showToast(message) {
   }, 2400);
 }
 
+function applyTheme(themeName, announce = false) {
+  const valid = Object.prototype.hasOwnProperty.call(THEME_META_COLORS, themeName) ? themeName : "light";
+  state.theme = valid;
+  document.documentElement.setAttribute("data-theme", valid);
+
+  const metaTheme = document.getElementById("metaThemeColor");
+  if (metaTheme) {
+    metaTheme.setAttribute("content", THEME_META_COLORS[valid]);
+  }
+
+  document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+    const isActive = btn.getAttribute("data-theme-choice") === valid;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+
+  try {
+    window.localStorage.setItem(STORAGE_THEME_KEY, valid);
+  } catch (_) {}
+
+  if (announce) {
+    showToast(t(`theme.${valid}`));
+  }
+}
+
 function applyStaticI18n() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
@@ -66,6 +101,12 @@ function applyStaticI18n() {
 function renderMetrics() {
   const grid = document.getElementById("metricsGrid");
   if (!grid) return;
+
+  if (cleanupCounters) {
+    cleanupCounters();
+    cleanupCounters = null;
+  }
+
   grid.innerHTML = "";
 
   SITE_DATA.metrics.forEach((m) => {
@@ -89,7 +130,7 @@ function renderMetrics() {
     grid.appendChild(card);
   });
 
-  initCounters(grid);
+  cleanupCounters = initCounters(grid);
 }
 
 function renderAbout() {
@@ -163,7 +204,6 @@ function renderProjects() {
   SITE_DATA.projects.forEach((proj) => {
     const card = el("article", "project-card");
 
-    // Top row
     const top = el("div", "project-top");
     const idGroup = el("div", "project-id-group");
     idGroup.append(
@@ -172,7 +212,6 @@ function renderProjects() {
     );
     top.append(idGroup, el("span", "project-category", proj.category[state.lang]));
 
-    // Problem -> Solution grid
     const bodyGrid = el("div", "project-body-grid");
 
     const problemBox = el("div", "ps-box");
@@ -189,7 +228,6 @@ function renderProjects() {
 
     bodyGrid.append(problemBox, solutionBox);
 
-    // Footer row
     const footer = el("div", "project-footer");
     const tags = el("div", "tech-tags");
     proj.stack.forEach((tag) => tags.appendChild(el("span", "tech-tag", tag)));
@@ -234,8 +272,6 @@ function renderCredentials() {
     panel.appendChild(row);
   });
 }
-
-let lightboxInstance = null;
 
 function renderGallery() {
   const filterWrap = document.getElementById("galleryFilters");
@@ -372,6 +408,16 @@ function initScrollReveals() {
 }
 
 function wireControls() {
+  // Theme Switcher
+  document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const choice = btn.getAttribute("data-theme-choice");
+      if (choice && choice !== state.theme) {
+        applyTheme(choice, true);
+      }
+    });
+  });
+
   // Language Toggle
   const langToggle = document.getElementById("langToggle");
   if (langToggle) {
@@ -466,9 +512,16 @@ function wireControls() {
 
 function bootstrap() {
   try {
-    const saved = window.localStorage.getItem(STORAGE_LANG_KEY);
-    if (saved === "ar" || saved === "en") state.lang = saved;
+    const savedLang = window.localStorage.getItem(STORAGE_LANG_KEY);
+    if (savedLang === "ar" || savedLang === "en") state.lang = savedLang;
+
+    const savedTheme = window.localStorage.getItem(STORAGE_THEME_KEY);
+    if (savedTheme && Object.prototype.hasOwnProperty.call(THEME_META_COLORS, savedTheme)) {
+      state.theme = savedTheme;
+    }
   } catch (_) {}
+
+  applyTheme(state.theme, false);
 
   lightboxInstance = createLightbox({
     root: document.getElementById("lightbox"),
