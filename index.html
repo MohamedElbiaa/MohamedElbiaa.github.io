@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Eng. Mohamed Samir ELbiaa | AI Project Engineering & Applied AI</title>
+  <meta name="description" content="Official executive portfolio of Eng. Mohamed Samir ELbiaa — Founder & CEO of Digital Academy, Certified International Lecturer (Cambridge & American Board), and Applied AI Project Engineer." />
+  <meta name="theme-color" content="#09090B" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Eng. Mohamed Samir ELbiaa — Applied AI & Digital Academy" />
+  <meta property="og:description" content="5 Live Applied AI Systems, +4,000 University Students Trained, National Media & Academic Leadership." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohamedelbiaa.github.io/" />
+  <meta property="og:image" content="https://mohamedelbiaa.github.io/assets/images/hero-portrait.jpg" />
+
+  <!-- Typography: Plus Jakarta Sans + Instrument Serif + IBM Plex Sans Arabic + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Dynamic Architectural Coordinate & Node Canvas -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Eng. Mohamed Samir ELbiaa Home">
+        <span class="brand-monogram" aria-hidden="true">ME</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="nav.brandName">Mohamed ELbiaa</span>
+          <span class="brand-role" data-i18n="nav.brandRole">Applied AI Engineer</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-i18n="nav.about">Profile</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">Systems</a>
+        <a href="#leadership" class="nav-link" data-i18n="nav.leadership">Digital Academy</a>
+        <a href="#impact" class="nav-link" data-i18n="nav.impact">Field Impact</a>
+        <a href="#media" class="nav-link" data-i18n="nav.media">Press & TV</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-lang" id="langToggle" aria-label="Switch Language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="langToggleLabel">العربية</span>
+        </button>
+
+        <button type="button" class="btn-cv-nav" id="cvBtnNav" data-i18n="nav.cv">Download CV</button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <nav class="mobile-nav-list">
+        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">Profile</a>
+        <a href="#projects" class="mobile-nav-link" data-i18n="nav.projects">Systems</a>
+        <a href="#leadership" class="mobile-nav-link" data-i18n="nav.leadership">Digital Academy</a>
+        <a href="#impact" class="mobile-nav-link" data-i18n="nav.impact">Field Impact</a>
+        <a href="#media" class="mobile-nav-link" data-i18n="nav.media">Press & TV</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-primary btn-full" id="cvBtnMobile" data-i18n="hero.downloadCv">Download Executive CV</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow-row">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="eyebrow-text" data-i18n="hero.eyebrow">FOUNDER & CEO, DIGITAL ACADEMY · APPLIED AI ENGINEER</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-main" data-i18n="hero.name">Eng. Mohamed Samir ELbiaa</span>
+            <span class="hero-title-sub" data-i18n="hero.headline">Engineering Production AI Systems & Leading Applied AI Education.</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Certified International Lecturer (Cambridge & American Board) specializing in Applied AI Project Engineering. Over 4 years building deterministic browser-native AI tools and training 4,000+ university students across Egyptian academic and national institutions.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.exploreProjects">Explore Live AI Systems</span>
+              <svg class="icon-dir" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="cvBtnHero">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+              </svg>
+              <span data-i18n="hero.downloadCv">Download Executive CV</span>
+            </button>
+          </div>
+
+          <div class="hero-credentials">
+            <div class="cred-pill">
+              <span class="cred-code">01</span>
+              <span data-i18n="hero.cred1">Cambridge Certified Lecturer</span>
+            </div>
+            <div class="cred-pill">
+              <span class="cred-code">02</span>
+              <span data-i18n="hero.cred2">American Board Certified</span>
+            </div>
+            <div class="cred-pill">
+              <span class="cred-code">03</span>
+              <span data-i18n="hero.cred3">B.Sc. Technology & Education</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-frame">
+            <img
+              src="./assets/images/hero-portrait.jpg"
+              alt="Eng. Mohamed Samir ELbiaa — Founder & CEO of Digital Academy"
+              class="portrait-img"
+              width="900"
+              height="1200"
+              loading="eager"
+            />
+            <div class="portrait-overlay-meta">
+              <div class="meta-chip">
+                <span class="meta-label" data-i18n="hero.metaLocationLabel">BASE</span>
+                <span class="meta-val" data-i18n="hero.metaLocationVal">Egypt</span>
+              </div>
+              <div class="meta-chip">
+                <span class="meta-label" data-i18n="hero.metaExpLabel">EXPERIENCE</span>
+                <span class="meta-val" data-i18n="hero.metaExpVal">4+ Years</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC IMPACT METRICS BAND -->
+    <section class="metrics-band" aria-label="Verified Impact Metrics">
+      <div class="container">
+        <div class="metrics-grid" id="metricsGrid">
+          <!-- Rendered by JS with animated counters -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EXECUTIVE PROFILE / ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">01 / <span data-i18n="about.tag">EXECUTIVE PROFILE</span></span>
+          <h2 class="section-title" data-i18n="about.title">Bridging Applied AI Engineering with Real-World Academic Impact</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-portrait-col reveal">
+            <figure class="editorial-figure">
+              <img
+                src="./assets/images/about-keynote.jpg"
+                alt="Eng. Mohamed Samir ELbiaa delivering a technical keynote"
+                loading="lazy"
+                width="900"
+                height="1200"
+              />
+              <figcaption data-i18n="about.photoCaption">Technical Keynote · Applied AI Engineering Session</figcaption>
+            </figure>
+          </div>
+
+          <div class="about-content-col reveal">
+            <p class="about-statement" data-i18n="about.statement">
+              I focus on engineering practical, reliable AI software systems—from automated security auditing and Arabic RAG pipelines to academic lab governance—and transferring that production discipline directly to university students and institutional teams.
+            </p>
+
+            <div class="about-pillars" id="aboutPillars">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="institution-strip">
+              <span class="strip-label" data-i18n="about.institutionsLabel">KEY INSTITUTIONS & ECOSYSTEM</span>
+              <div class="strip-items" id="institutionStrip">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE APPLIED AI SYSTEMS (THE 5 PROJECTS) -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">02 / <span data-i18n="projects.tag">PRODUCTION PORTFOLIO</span></span>
+          <div class="section-header-split">
+            <h2 class="section-title" data-i18n="projects.title">Five Live Applied AI Systems</h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">
+              Each system solves a concrete engineering, academic, or operational bottleneck—built with zero-build modular ES6 architecture, deterministic local engines, and full Arabic/English support.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-stack" id="projectsStack">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DIGITAL ACADEMY & CREDENTIALS -->
+    <section class="section" id="leadership">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">03 / <span data-i18n="leadership.tag">ENTREPRENEURSHIP & ACCREDITATIONS</span></span>
+          <h2 class="section-title" data-i18n="leadership.title">Digital Academy & Institutional Leadership</h2>
+        </div>
+
+        <div class="leadership-grid">
+          <div class="academy-card reveal">
+            <div class="academy-logo-plate">
+              <img
+                src="./assets/images/digital-academy-logo.png"
+                alt="Digital Academy Official Logo"
+                class="academy-logo-img"
+                width="367"
+                height="420"
+                loading="lazy"
+              />
+            </div>
+            <div class="academy-copy">
+              <span class="badge-gold" data-i18n="leadership.roleBadge">FOUNDER & CHIEF EXECUTIVE OFFICER</span>
+              <h3 class="academy-title">Digital Academy</h3>
+              <p class="academy-desc" data-i18n="leadership.academyDesc">
+                Founded to close the gap between university curricula and modern Applied AI production standards. Through intensive bootcamps, graduation-project mentorship, and the "AI Literacy Initiative" (+1,000 enrolled students), Digital Academy empowers graduates across Engineering, Computers & AI, and Technology faculties.
+              </p>
+              <div class="academy-links">
+                <a href="https://www.facebook.com/DigitalAcademyAI" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <span data-i18n="leadership.visitAcademy">Digital Academy Official Page</span>
+                  <svg class="icon-dir" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="credentials-panel reveal" id="credentialsPanel">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIELD IMPACT & PHOTO GALLERY -->
+    <section class="section section-alt" id="impact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">04 / <span data-i18n="impact.tag">VERIFIED FIELD PRESENCE</span></span>
+          <div class="section-header-split">
+            <h2 class="section-title" data-i18n="impact.title">University Keynotes, Institutional Leadership & Cohorts</h2>
+            <p class="section-subtitle" data-i18n="impact.subtitle">
+              Documented field sessions across Sohag University, Bibliotheca Alexandrina Knowledge Embassies, CREATIVA Innovation Hubs, and national youth forums.
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-filters reveal" id="galleryFilters" role="tablist" aria-label="Filter Field Photos">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- NATIONAL MEDIA, TV & PRESS COVERAGE -->
+    <section class="section" id="media">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">05 / <span data-i18n="media.tag">MEDIA & NATIONAL PRESS</span></span>
+          <div class="section-header-split">
+            <h2 class="section-title" data-i18n="media.title">Television Appearances & Press Coverage (+20 Outlets)</h2>
+            <p class="section-subtitle" data-i18n="media.subtitle">
+              Verified coverage across Egyptian television channels, national newspapers, and official university portals documenting AI education initiatives.
+            </p>
+          </div>
+        </div>
+
+        <div class="media-layout">
+          <div class="tv-feature-card reveal">
+            <div class="tv-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="media.tvBadge">TELEVISION INTERVIEW</span>
+            </div>
+            <h3 class="tv-title" data-i18n="media.tvTitle">Al-Hadath Al-Youm TV Channel</h3>
+            <p class="tv-desc" data-i18n="media.tvDesc">
+              Televised interview discussing Artificial Intelligence adoption, preparing Egyptian university youth for the AI job market, and bridging academic education with practical AI project engineering.
+            </p>
+            <a href="https://youtu.be/_tpD-emccTA" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span data-i18n="media.watchInterview">Watch TV Interview on YouTube</span>
+            </a>
+          </div>
+
+          <div class="press-list reveal" id="pressList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & DIRECT CHANNELS -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-left">
+            <span class="section-index">06 / <span data-i18n="contact.tag">DIRECT CHANNELS</span></span>
+            <h2 class="contact-title" data-i18n="contact.title">Let's Build High-Impact AI Systems or Academic Programs</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Available for university AI training programs, technical workshops, Applied AI engineering collaborations, and executive speaking engagements.
+            </p>
+
+            <div class="direct-channels">
+              <div class="channel-row">
+                <span class="channel-label" data-i18n="contact.emailLabel">OFFICIAL EMAIL</span>
+                <div class="channel-value-wrap">
+                  <a href="mailto:mohamedelbiaa.ai@gmail.com" class="channel-link mono">mohamedelbiaa.ai@gmail.com</a>
+                  <button type="button" class="btn-copy" id="copyEmailBtn" data-i18n="contact.copy">Copy</button>
+                </div>
+              </div>
+
+              <div class="channel-row">
+                <span class="channel-label" data-i18n="contact.phoneLabel">PERSONAL PHONE / WHATSAPP</span>
+                <div class="channel-value-wrap">
+                  <a href="https://wa.me/201013626290" target="_blank" rel="noopener noreferrer" class="channel-link mono" dir="ltr">+20 101 362 6290</a>
+                  <a href="tel:+201013626290" class="btn-copy" data-i18n="contact.call">Call</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <span class="strip-label" data-i18n="contact.socialLabel">VERIFIED PROFILES</span>
+            <div class="social-grid" id="socialGrid">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Eng. Mohamed Samir ELbiaa · Digital Academy. Engineered with Vanilla ES6.</p>
+      <a href="#top" class="back-top" data-i18n="footer.backTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- PROJECT ARCHITECTURE MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-index mono" id="modalIndex">01</span>
+          <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="projectModalClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- CV MODAL -->
+  <div class="modal-backdrop" id="cvModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="modal-panel modal-panel-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-index mono">ATS EXECUTIVE CV</span>
+          <h3 class="modal-title" id="cvModalTitle" data-i18n="cvModal.title">Executive Curriculum Vitae</h3>
+        </div>
+        <button type="button" class="modal-close" id="cvModalClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-text" data-i18n="cvModal.desc">
+          The ATS-compliant Executive CV PDF will be linked directly here right after final portfolio review. You can also request the latest signed PDF directly via Email or WhatsApp.
+        </p>
+        <div class="modal-actions">
+          <a href="./assets/cv/Mohamed-Samir-ELbiaa-CV-EN.pdf" download class="btn btn-primary" data-i18n="cvModal.enBtn">Download English CV (PDF)</a>
+          <a href="./assets/cv/Mohamed-Samir-ELbiaa-CV-AR.pdf" download class="btn btn-secondary" data-i18n="cvModal.arBtn">Download Arabic CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
